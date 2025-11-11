@@ -217,6 +217,17 @@ Analyze the image now:`;
   }
 
   // Get diagnosis templates for different modalities
+  getSupportedAnalysisTypes() {
+    return {
+      modalities: ['X-Ray', 'CT', 'MRI', 'Ultrasound', 'PET', 'Mammography'],
+      bodyParts: [
+        'Head', 'Neck', 'Chest', 'Abdomen', 'Pelvis', 'Spine',
+        'Upper Extremity', 'Lower Extremity', 'Heart', 'Brain', 'Lungs'
+      ],
+      imageFormats: ['image/jpeg', 'image/png', 'application/dicom']
+    };
+  }
+
   getModalityGuidelines(modality: string): string[] {
     const guidelines: Record<string, string[]> = {
       'X-Ray': [

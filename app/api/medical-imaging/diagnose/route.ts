@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
-    const supportedAnalysis = diagnosisService.getSupportedAnalysis();
+    const supportedAnalysis = diagnosisService.getSupportedAnalysisTypes();
     
     return NextResponse.json({
       success: true,
